@@ -1,0 +1,679 @@
+/* =========================
+   PALETA ACCESIBLE (MODO CLARO)
+========================= */
+:root {
+  --primary: #f97316;      /* naranja moderno */
+  --primary-soft: #fb923c;
+  --dark: #0f172a;         /* azul marino */
+  --text: #334155;         /* texto principal */
+  --muted: #64748b;        /* texto secundario */
+  --light: #f8fafc;        /* fondo claro */
+  --name-color: #0f172a;   /* color del nombre en el hero */
+}
+
+/* =========================
+   RESET BÁSICO
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+  width: 90px;
+  height: 100vh;
+  background: var(--dark);
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding-top: 20px;
+  z-index: 1000;
+}
+
+.sidebar .nav-link {
+  color: #ffffff;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin: 18px 0;
+  transition: 0.3s;
+}
+
+.sidebar .nav-link:hover {
+  opacity: 0.75;
+}
+
+.brand {
+  color: #ffffff;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* Link activo en el menú */
+.nav-link.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* =========================
+   CONTENIDO GENERAL
+========================= */
+.content {
+  margin-left: 90px;
+  padding: 40px;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--name-color);
+}
+
+.subtitle {
+  max-width: 420px;
+  color: var(--text);
+  margin-top: 10px;
+}
+
+/* FOTO PERFIL (sidebar) */
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary);
+}
+
+/* FOTO HERO */
+.hero-image {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid var(--primary);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  margin: 0 auto;
+}
+
+/* =========================
+   REDES
+========================= */
+.social a {
+  display: inline-block;
+  margin-right: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--primary);
+  transition: 0.3s;
+}
+
+.social a:hover {
+  color: var(--dark);
+}
+
+/* =========================
+   ABOUT
+========================= */
+.about-section {
+  padding: 100px 0;
+  background: var(--light);
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  width: 50px;
+  height: 6px;
+  background: var(--primary);
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  border-radius: 10px;
+}
+
+.about-section p {
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+/* BOTONES SOBRE MÍ */
+.about-buttons .btn {
+  border-radius: 30px;
+  padding: 10px 25px;
+  font-weight: 600;
+  border-width: 2px;
+}
+
+/* INFO BOX */
+.info-box {
+  border: 3px dashed var(--primary);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 420px;
+  margin-left: auto;
+}
+
+.info-box p {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.info-box strong {
+  color: var(--dark);
+}
+
+/* ICONOS INFO */
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.info-item .icon {
+  width: 45px;
+  height: 45px;
+  background: #fff7ed;
+  color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+.info-item .icon span {
+  font-size: 22px;
+}
+
+/* =========================
+   PORTFOLIO
+========================= */
+.portfolio-section {
+  padding: 100px 0;
+  background: #fff7ed;
+}
+
+/* FILTROS PORTFOLIO */
+.portfolio-filters {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 50px;
+  font-weight: 600;
+}
+
+.portfolio-filters li {
+  cursor: pointer;
+  color: var(--dark);
+  position: relative;
+}
+
+.portfolio-filters li.active,
+.portfolio-filters li:hover {
+  color: var(--primary);
+}
+
+.portfolio-filters li.active::after {
+  content: "";
+  width: 30px;
+  height: 3px;
+  background: var(--primary);
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+}
+
+/* CARDS PORTFOLIO */
+.portfolio-card {
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(52, 38, 58, 0.12);
+  transition: transform 0.4s ease;
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-10px);
+}
+
+/* =========================
+   BOTÓN PRINCIPAL – CV
+========================= */
+.btn-primary {
+  background-color: transparent;
+  color: var(--primary);            /* letras naranjo */
+  border: 2px solid var(--primary); /* borde naranjo */
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* hover */
+.btn-primary:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);
+  transform: translateY(-2px);
+}
+
+/* focus (accesibilidad) */
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.35);
+}
+
+/* =========================
+   RESUME / EXPERIENCIA
+========================= */
+
+/* CONTENEDOR */
+.resume-section {
+  padding: 100px 0;
+  background: var(--light);
+}
+
+/* COLUMNA */
+.resume-column {
+  position: relative;
+  padding-left: 40px;
+}
+
+/* LÍNEA VERTICAL */
+.resume-column::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #e5e7eb;
+}
+
+/* CARD */
+.resume-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* PUNTO TIMELINE */
+.resume-card::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: 40px;
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+/* FECHA */
+.resume-date {
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.resume-date.current {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* TEXTO CARD */
+.resume-card h5 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.resume-card small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.resume-card p {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Títulos EDUCACIÓN / EXPERIENCIA */
+.resume-title {
+  color: #0f172a; /* azul oscuro profundo */
+  font-weight: 700;
+}
+
+/* =========================
+   HABILIDADES
+========================= */
+.skills-section {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.skills-section .section-title {
+  color: #282857;
+}
+
+.skills-subtitle {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #060618;
+}
+
+.skill {
+  margin-bottom: 20px;
+}
+
+.skill span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1e293b; /* gris oscuro azulado */
+}
+
+.skill-bar {
+  width: 100%;
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.skill-level {
+  height: 100%;
+  background: #fb923c; /* naranjo */
+  border-radius: 20px;
+  transition: width 0.6s ease;
+}
+
+/* =========================
+   CONTACTO (base)
+========================= */
+/* La mayor parte del estilo viene de Bootstrap + estilos generales */
+
+/* =========================
+   MODAL BOOTSTRAP (base)
+========================= */
+.modal-content {
+  /* estilo base de bootstrap, solo personalizamos en modo oscuro */
+}
+
+/* =========================
+   MODO CLARO / OSCURO (GLOBAL)
+========================= */
+body.light {
+  background-color: var(--light);
+  color: var(--dark);
+}
+
+body.dark {
+  background-color: #020617;
+  color: #f1f5f9;
+
+  /* variables que cambian en modo oscuro */
+  --primary: #fb923c;
+  --name-color: #ffffff;
+}
+
+/* =========================
+   MODO OSCURO – SECCIONES
+========================= */
+
+/* Títulos y subtítulos */
+body.dark .section-title {
+  color: #f8fafc;
+}
+
+body.dark .subtitle {
+  color: #e2e8f0;
+}
+
+/* ABOUT en modo oscuro */
+body.dark .about-section {
+  background: #020617;
+}
+
+body.dark .about-section p {
+  color: #e2e8f0;
+}
+
+body.dark .info-box strong {
+  color: #f8fafc;
+}
+
+/* PORTFOLIO en modo oscuro */
+body.dark .portfolio-section {
+  background: #020617;
+}
+
+body.dark .portfolio-filters li {
+  color: #e5e7eb;
+}
+
+body.dark .portfolio-filters li.active,
+body.dark .portfolio-filters li:hover {
+  color: var(--primary);
+}
+
+/* RESUME en modo oscuro (fondo blanco, cards azules) */
+body.dark .resume-section {
+  background: #ffffff; /* fondo general blanco */
+}
+
+body.dark .resume-column::before {
+  background: #0b153d; /* línea azul */
+}
+
+body.dark .resume-card {
+  background: #0b153d; /* azul oscuro */
+  color: #f8fafc;      /* texto claro */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .resume-card .resume-date {
+  color: #fb923c;      /* naranjo */
+  font-weight: 700;
+}
+
+body.dark .resume-card h5 {
+  color: #ffffff;      /* blanco */
+}
+
+body.dark .resume-card small {
+  color: #cbd5e1;      /* gris claro */
+  font-weight: 500;
+}
+
+body.dark .resume-card p {
+  color: #e2e8f0;      /* gris muy claro */
+  line-height: 1.7;
+}
+
+/* Punto del timeline en modo oscuro */
+body.dark .resume-card::before {
+  background: #fb923c; /* naranjo */
+}
+
+/* Icono en títulos EDUCACIÓN / EXPERIENCIA */
+body.dark .resume-title i {
+  color: #fb923c;
+}
+
+/* HABILIDADES en modo oscuro */
+body.dark .skills-section {
+  background: #070f33;
+}
+
+body.dark .skills-subtitle {
+  color: #cbd5e1;
+}
+
+body.dark .skill span {
+  color: #f1f5f9;
+}
+
+body.dark .skill-bar {
+  background: #96a4b9;
+}
+
+body.dark .skills-section .section-title {
+  color: #ffffff;
+}
+
+/* CONTACTO en modo oscuro (texto claro + iconos naranjos) */
+body.dark .contact-section {
+  background: #020617;
+}
+
+body.dark .contact-section h2,
+body.dark .contact-section h3,
+body.dark .contact-section p,
+body.dark .contact-section span,
+body.dark .contact-section strong,
+body.dark .contact-section .info-item {
+  color: #ffffff; /* texto blanco */
+}
+
+/* Íconos en modo oscuro (contacto) */
+body.dark .contact-section .icon {
+  background: #fb923c; /* fondo naranjo */
+  color: #ffffff;      /* icono blanco */
+}
+
+/* MODAL en modo oscuro */
+body.dark .modal-content {
+  background: #0b153d;
+  color: #f8fafc;
+}
+
+body.dark .modal-header .btn-close {
+  filter: invert(1);
+}
+
+/* =========================
+   MODO OSCURO – BOTONES
+========================= */
+body.dark .btn-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+body.dark .btn-primary:hover {
+  background-color: var(--primary);
+  color: #3d4270;
+}
+
+/* =========================
+   BOTÓN TEMA
+========================= */
+.theme-toggle {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  z-index: 99999;
+}
+
+body.dark .theme-toggle {
+  background: #020617;
+}
+
+.theme-toggle span {
+  font-size: 26px;
+  color: var(--primary);
+}
+
+body.dark .theme-toggle span {
+  color: #fde68a;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .hero-img {
+    width: 220px;
+    margin-top: 30px;
+  }
+
+  .name {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .info-box {
+    margin: 30px auto 0;
+  }
+}
